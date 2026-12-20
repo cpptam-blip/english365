@@ -171,6 +171,9 @@ textarea{width:100%;font:14px/1.4 ui-monospace,Menlo,monospace;border:1px solid 
 
 </main>
 
+<script src="config.js"></script>
+<script src="vendor/supabase-2.45.4.js"></script>
+<script src="sb-sync.js"></script>
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script>
@@ -189,7 +192,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const parseD=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 let S={start:today(),startSet:false,days:{}};
 try{const x=JSON.parse(localStorage.getItem('e365')||'null');if(x&&x.days)S=x}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem('e365',JSON.stringify(S))}catch(e){}};
+const saveLocal=(np)=>{try{localStorage.setItem('e365',JSON.stringify(S))}catch(e){}if(!np)window.SBSYNC?.push()};
 let DB=null,UID=null;
 const curDay=()=>{const n=Math.floor((parseD(today())-parseD(S.start))/864e5)+1;return Math.min(365,Math.max(1,n))};
 const isDone=n=>!!(S.days[n]&&S.days[n].done);
@@ -454,6 +457,19 @@ addEventListener('claude:export',e=>{const rows=[];for(let n=1;n<=365;n++){const
 
 stats();route();
 
+// ---------- đồng bộ qua Supabase (bản GitHub Pages)
+window.SBSYNC?.init({app:'e365',perUser:true,label:'English 365',
+ getData:()=>({start:S.start,startSet:!!S.startSet,days:S.days,srs:S.srs||{},srsNew:S.srsNew||null}),
+ onRemote:(d,first)=>{let newer=false;
+  const days=Object.assign({},d.days||{});
+  Object.keys(S.days).forEach(k=>{const l=S.days[k],r=days[k];if(!r||(l.at||0)>(r.at||0)){days[k]=l;newer=true}});
+  const srs=Object.assign({},d.srs||{});S.srs=S.srs||{};
+  Object.keys(S.srs).forEach(k=>{const l=S.srs[k],r=srs[k];if(!r||(l[2]||0)>(r[2]||0)){srs[k]=l;newer=true}});
+  S.days=days;S.srs=srs;if(d.srsNew&&(!S.srsNew||d.srsNew.d>=S.srsNew.d))S.srsNew=d.srsNew;
+  if(d.startSet){S.start=d.start;S.startSet=true}else if(S.startSet)newer=true;
+  srsQ=null;saveLocal(1);refresh();if(first&&newer)window.SBSYNC.push();
+  const el=$('sSync');if(el)el.textContent='Tiến độ được lưu trên máy này và đồng bộ qua tài khoản của bạn.'}});
+
 // ---------- sync across devices (db)
 if(window.claude&&window.claude.use){
  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(async([db,user])=>{
@@ -473,7 +489,7 @@ if(window.claude&&window.claude.use){
    (rs||[]).forEach(r=>{seen[r[0]]=1;const l=S.srs[r[0]];if(!l||(r[3]||0)>(l[2]||0))S.srs[r[0]]=[r[1],r[2],r[3]];else if((l[2]||0)>(r[3]||0))newer=true});
    if(Object.keys(S.srs).some(k=>!seen[k]))newer=true;if(newer)pushSrs();srsQ=null;
    S.days=remote;if(cfg){S.start=cfg;S.startSet=true}
-   saveLocal();$('sSync').textContent='Tiến độ tự lưu trên máy này. Bạn đang đăng nhập Claude nên tiến độ còn được đồng bộ giữa các máy.';
+   saveLocal(1);$('sSync').textContent='Tiến độ tự lưu trên máy này. Bạn đang đăng nhập Claude nên tiến độ còn được đồng bộ giữa các máy.';
    refresh();
   },()=>{});
  }).catch(()=>{});
