@@ -8,29 +8,32 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function css() {
     const s = document.createElement("style");
-    s.textContent = `#sbx{position:fixed;right:12px;bottom:12px;z-index:9999;font:14px/1.4 system-ui,sans-serif;color:#15171c}
-#sbx .chip{background:#fff;border:1px solid #d8dbe0;border-radius:22px;padding:8px 14px;box-shadow:0 4px 16px rgba(0,0,0,.15);cursor:pointer;display:flex;gap:8px;align-items:center;min-height:40px}
-#sbx .dot{width:9px;height:9px;border-radius:50%;background:#9aa0ab}#sbx .dot.ok{background:#1f9d55}#sbx .dot.wait{background:#e0a100}#sbx .dot.err{background:#d7263d}
-#sbx .pn{position:absolute;right:0;bottom:52px;width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid #d8dbe0;border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none}
-#sbx .pn.open{display:block}#sbx input{width:100%;font-size:16px;padding:9px 10px;border:1px solid #c9cdd3;border-radius:8px;margin:8px 0;box-sizing:border-box}
-#sbx button{font:inherit;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid #c9cdd3;background:#fff;cursor:pointer}#sbx button.p{background:#15171c;color:#fff;border-color:#15171c}
-#sbx .m{color:#5a606b;font-size:13px;margin:6px 0 0}`;
+    s.textContent = `#sbx{position:relative;font-size:15px}#sbx:not(#sbhost #sbx){position:fixed;right:12px;bottom:12px;z-index:9999}
+#sbx .chip{border:0;background:none;padding:0 10px;display:flex;gap:9px;align-items:center;min-height:44px;font-size:15px;font-weight:400;color:var(--mute)}#sbx .chip:hover{background:var(--soft)}
+#sbx .dot{width:9px;height:9px;border-radius:50%;background:var(--edge)}#sbx .dot.ok{background:var(--teal)}#sbx .dot.wait{background:light-dark(#b26a00,#f0b45b)}#sbx .dot.err{background:var(--red)}
+#sbx .pn{position:absolute;right:0;top:52px;z-index:40;width:min(340px,calc(100vw - 28px));background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 14px 34px rgb(10 20 30/.2);display:none;overflow-wrap:anywhere}#sbx:not(#sbhost #sbx) .pn{top:auto;bottom:52px}
+#sbx .pn.open{display:block}#sbx input{width:100%;margin:12px 0 8px}#sbx form button{width:100%}
+#sbx .m{color:var(--mute);margin:4px 0 0}
+@media(max-width:640px){#sbx .chip{padding:0 4px}#sbx .chip time,#sbx .chip .lg{display:none}}`;
     document.head.appendChild(s);
   }
+  function close() { document.querySelector("#sbx .pn")?.classList.remove("open"); document.querySelector("#sbx .chip")?.setAttribute("aria-expanded", "false"); }
   function ui() {
     let el = document.getElementById("sbx");
-    if (!el) { css(); el = document.createElement("div"); el.id = "sbx"; document.body.appendChild(el); el.addEventListener("click", onClick); el.addEventListener("submit", onSubmit); }
+    if (!el) { css(); el = document.createElement("div"); el.id = "sbx"; (document.getElementById("sbhost") || document.body).appendChild(el); el.addEventListener("click", onClick); el.addEventListener("submit", onSubmit);
+      document.addEventListener("click", e => { if (!e.target.closest("#sbx")) close(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); }
     const st = !sb ? "" : !email ? "off" : !scope ? "err" : canWrite ? (timer ? "wait" : "ok") : "ok";
-    const label = !email ? "Đăng nhập để đồng bộ" : !scope ? "Chưa được cấp quyền" : timer ? "Đang lưu…" : (canWrite ? "Đã đồng bộ" : "Chỉ xem") + (lastAt ? " · " + lastAt.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) : "");
+    const label = !email ? "Đăng nhập" : !scope ? "Chưa được cấp quyền" : timer ? "Đang lưu…" : (canWrite ? "Đã đồng bộ" : "Chỉ xem");
     const open = el.querySelector(".pn")?.classList.contains("open");
     el.innerHTML = `<div class="pn${open ? " open" : ""}">${email
       ? `<b>${esc(email)}</b><p class="m">${esc(statusText || (canWrite ? "Dữ liệu được lưu lên máy chủ và đồng bộ giữa các máy." : "Tài khoản chỉ có quyền xem."))}</p><div style="margin-top:12px"><button data-a="out">Đăng xuất</button></div>`
-      : `<b>Đăng nhập ${esc(opt.label || "")}</b><p class="m">Nhập email, hệ thống gửi link đăng nhập vào hộp thư.</p><form><input type="email" required placeholder="ten@email.com" autocomplete="email" aria-label="Email"><button class="p">Gửi link đăng nhập</button></form><p class="m" data-r></p>`}</div>
-      <div class="chip" data-a="tog" role="button" tabindex="0"><span class="dot ${st}"></span>${esc(label)}</div>`;
+      : `<b>Đăng nhập ${esc(opt.label || "")}</b><p class="m">Nhập email, hệ thống gửi link đăng nhập vào hộp thư.</p><form><input type="email" required placeholder="ten@email.com" autocomplete="email" aria-label="Email"><button class="primary">Gửi link đăng nhập</button></form><p class="m" data-r></p>`}</div>
+      <button class="chip" data-a="tog" aria-expanded="${!!open}"><span class="dot ${st}"></span><span>${esc(label)}${email ? "" : '<span class="lg"> để đồng bộ</span>'}</span>${scope && !timer && lastAt ? `<time>${lastAt.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}</time>` : ""}</button>`;
   }
   function onClick(e) {
     const a = e.target.closest("[data-a]")?.dataset.a;
-    if (a === "tog") document.querySelector("#sbx .pn").classList.toggle("open");
+    if (a === "tog") { const o = document.querySelector("#sbx .pn").classList.toggle("open"); document.querySelector("#sbx .chip").setAttribute("aria-expanded", o); }
     if (a === "out") sb.auth.signOut().then(() => location.reload());
   }
   async function onSubmit(e) {
