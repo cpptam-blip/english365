@@ -2,7 +2,7 @@
   "name": "English 365",
   "short_name": "English 365",
   "lang": "vi",
-  "id": "./",
+  "id": "/english365/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
