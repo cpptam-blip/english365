@@ -1,9 +1,9 @@
 // Câu giao tiếp theo tình huống: 3 ngành, mỗi ngành 16 tình huống, mỗi tình huống học trong 3 tuần chủ đề (48 tuần).
 // F = F&B và H = khách sạn, du lịch: 12 câu mỗi tình huống (4 câu mỗi tuần). $ = tài chính: 9 câu mỗi tình huống (3 câu mỗi tuần).
-// t: tình huống   s: "câu tiếng Anh|nghĩa tiếng Việt"
+// t: tình huống   g: các câu do khách hoặc đối tác nói (đếm từ 1)   s: "câu tiếng Anh|nghĩa tiếng Việt"
 window.SAY = {
 F:[
-{t:"Đón khách và xếp bàn",s:[
+{t:"Đón khách và xếp bàn",g:[6,11],s:[
 "Good evening, welcome in. Do you have a reservation?|Chào buổi tối, mời anh/chị vào. Anh/chị đã đặt bàn chưa ạ?",
 "How many people are in your party?|Nhóm mình có bao nhiêu người ạ?",
 "Your table is ready. Please follow me.|Bàn của anh/chị đã sẵn sàng. Mời anh/chị đi theo tôi.",
@@ -16,7 +16,7 @@ F:[
 "Can I take your name and number? We'll call you when a table opens up.|Cho tôi xin tên và số điện thoại. Có bàn trống chúng tôi sẽ gọi.",
 "We're waiting for two more friends.|Chúng tôi đang chờ thêm hai người bạn.",
 "Let me get a high chair for your little one.|Để tôi lấy ghế trẻ em cho bé nhà mình."]},
-{t:"Nhận gọi món",s:[
+{t:"Nhận gọi món",g:[4,5,8],s:[
 "Here's the menu. I'll give you a few minutes.|Đây là thực đơn. Anh/chị cứ xem vài phút nhé.",
 "Have you had a chance to look at the menu?|Anh/chị đã xem qua thực đơn chưa ạ?",
 "Can I get you something to drink first?|Anh/chị dùng nước gì trước ạ?",
@@ -29,7 +29,7 @@ F:[
 "Sorry, we've just run out of the sea bass.|Xin lỗi, món cá chẽm vừa hết ạ.",
 "Let me read your order back to you.|Để tôi đọc lại món anh/chị đã gọi.",
 "It should take about fifteen minutes.|Món sẽ lên sau khoảng mười lăm phút."]},
-{t:"Giới thiệu món và đồ uống",s:[
+{t:"Giới thiệu món và đồ uống",g:[1,4],s:[
 "What do you recommend?|Bạn gợi ý món gì?",
 "This is one of our most popular dishes.|Đây là một trong những món được gọi nhiều nhất của quán.",
 "It's sweet, sour and a little spicy.|Món này chua ngọt và hơi cay.",
@@ -42,7 +42,7 @@ F:[
 "If you like something lighter, try the papaya salad.|Nếu thích món nhẹ hơn, anh/chị thử gỏi đu đủ nhé.",
 "Today's special isn't on the menu.|Món đặc biệt hôm nay không có trong thực đơn.",
 "Save some room for dessert. The coconut ice cream is amazing.|Anh/chị nhớ chừa bụng cho món tráng miệng, kem dừa ngon lắm."]},
-{t:"Phục vụ trong bữa ăn",s:[
+{t:"Phục vụ trong bữa ăn",g:[5,11],s:[
 "Here you go. Enjoy your meal!|Món của anh/chị đây ạ. Chúc ngon miệng!",
 "Careful, the plate is very hot.|Anh/chị cẩn thận, đĩa rất nóng.",
 "Who ordered the seafood fried rice?|Cơm chiên hải sản là của vị nào ạ?",
@@ -55,7 +55,7 @@ F:[
 "Would you like another round?|Anh/chị có muốn gọi thêm một lượt nữa không?",
 "Could you wrap this up for us to take home?|Gói phần này cho chúng tôi mang về được không?",
 "Just wave if you need anything.|Cần gì anh/chị cứ vẫy tay nhé."]},
-{t:"Tính tiền và tiễn khách",s:[
+{t:"Tính tiền và tiễn khách",g:[1,4,7,10],s:[
 "We're ready to pay whenever you are.|Chúng tôi muốn thanh toán, lúc nào tiện thì tính giúp nhé.",
 "Would you like to pay by cash, card or QR code?|Anh/chị thanh toán tiền mặt, thẻ hay quét mã QR?",
 "Are you paying together or separately?|Anh/chị trả chung hay trả riêng ạ?",
@@ -68,7 +68,7 @@ F:[
 "Please keep the change.|Bạn cứ giữ tiền thừa nhé.",
 "Thank you for coming. Hope to see you again soon!|Cảm ơn anh/chị đã ghé. Hẹn sớm gặp lại!",
 "Did you leave this phone on the table?|Anh/chị có để quên điện thoại này trên bàn không?"]},
-{t:"Nhận đặt bàn qua điện thoại và tin nhắn",s:[
+{t:"Nhận đặt bàn qua điện thoại và tin nhắn",g:[8,9,10],s:[
 "What day and time would you like to come?|Anh/chị muốn đến ngày nào, mấy giờ ạ?",
 "Let me check if we have a table free.|Để tôi kiểm tra xem còn bàn không.",
 "We're full at seven, but I can offer you 8:30.|Bảy giờ đã kín bàn, nhưng tôi có thể xếp lúc 8 giờ 30.",
@@ -81,7 +81,7 @@ F:[
 "We're running late. Can you hold our table?|Chúng tôi đến trễ một chút. Giữ bàn giúp được không?",
 "You're all set for Saturday at seven.|Bàn của anh/chị đã được đặt xong, thứ Bảy lúc bảy giờ.",
 "If your plans change, please let us know by noon.|Nếu có thay đổi, anh/chị báo giúp trước mười hai giờ trưa."]},
-{t:"Dị ứng và ăn kiêng",s:[
+{t:"Dị ứng và ăn kiêng",g:[2,3,9,11],s:[
 "Does anyone at the table have any allergies?|Trong bàn mình có ai bị dị ứng gì không ạ?",
 "I can't eat gluten. What can I have?|Tôi không ăn được gluten. Tôi chọn được món nào?",
 "Is there any fish sauce in this?|Món này có nước mắm không?",
@@ -94,7 +94,7 @@ F:[
 "I've told the chef, and we'll use a separate pan.|Tôi đã báo bếp trưởng, bếp sẽ dùng chảo riêng.",
 "Do you have a dairy-free option?|Quán có món nào không có sữa không?",
 "We can't guarantee it's completely nut-free.|Chúng tôi không dám chắc món này hoàn toàn không có hạt."]},
-{t:"Ở quầy bar",s:[
+{t:"Ở quầy bar",g:[2,5,7],s:[
 "What can I get you?|Anh/chị dùng gì ạ?",
 "What beers do you have on tap?|Quán có những loại bia tươi nào?",
 "Would you like a glass or a bottle?|Anh/chị dùng một ly hay một chai?",
@@ -107,7 +107,7 @@ F:[
 "May I see some ID, please?|Cho tôi xem giấy tờ tùy thân được không ạ?",
 "Last call! We close the bar in fifteen minutes.|Lượt gọi cuối ạ! Quầy bar đóng sau mười lăm phút nữa.",
 "I think you've had enough for tonight. Let me get you some water.|Tôi nghĩ tối nay anh/chị uống đủ rồi. Để tôi lấy nước lọc cho mình."]},
-{t:"Đêm nhạc sống",s:[
+{t:"Đêm nhạc sống",g:[2,6,8,10],s:[
 "The band starts at nine.|Ban nhạc bắt đầu lúc chín giờ.",
 "Is there a cover charge tonight?|Tối nay có thu phí vào cửa không?",
 "Your ticket includes one free drink.|Vé của anh/chị đã gồm một phần đồ uống miễn phí.",
@@ -120,7 +120,7 @@ F:[
 "Who's playing this weekend?|Cuối tuần này ai diễn vậy?",
 "We post the line-up on our page every Monday.|Thứ Hai hằng tuần chúng tôi đăng lịch diễn trên trang của quán.",
 "Let's give it up for the band!|Xin một tràng pháo tay cho ban nhạc!"]},
-{t:"Xử lý khách phàn nàn",s:[
+{t:"Xử lý khách phàn nàn",g:[1,3,5,8],s:[
 "We've been waiting for almost an hour.|Chúng tôi chờ gần một tiếng rồi.",
 "I'm really sorry about the wait. I'll check on it right now.|Tôi rất xin lỗi vì để anh/chị chờ. Tôi kiểm tra ngay đây ạ.",
 "This chicken is still pink in the middle.|Thịt gà này bên trong vẫn còn hồng.",
@@ -213,7 +213,7 @@ F:[
 "Give me a week to talk it over with my team.|Cho tôi một tuần để bàn với đội ngũ."]}
 ],
 H:[
-{t:"Nhận phòng",s:[
+{t:"Nhận phòng",g:[3,10],s:[
 "Welcome to our hotel. Are you checking in?|Chào mừng anh/chị đến khách sạn. Anh/chị nhận phòng phải không ạ?",
 "May I have your passport, please?|Cho tôi xin hộ chiếu của anh/chị.",
 "I have a booking under the name Smith.|Tôi có đặt phòng dưới tên Smith.",
@@ -226,7 +226,7 @@ H:[
 "Do you have a room on a higher floor?|Khách sạn có phòng ở tầng cao hơn không?",
 "Would you like a twin room or a double room?|Anh/chị muốn phòng hai giường đơn hay một giường đôi?",
 "Someone will help you with your luggage.|Sẽ có nhân viên giúp anh/chị mang hành lý."]},
-{t:"Giới thiệu phòng và dịch vụ",s:[
+{t:"Giới thiệu phòng và dịch vụ",g:[4,8,10],s:[
 "The Wi-Fi password is on the back of your key card.|Mật khẩu Wi-Fi ở mặt sau thẻ phòng.",
 "Put your key card in the slot to turn on the lights.|Cắm thẻ phòng vào khe để bật đèn.",
 "Breakfast is from 6:30 to 10 on the second floor.|Bữa sáng từ 6 giờ 30 đến 10 giờ ở tầng hai.",
@@ -239,7 +239,7 @@ H:[
 "Is there an iron I can use?|Có bàn ủi cho tôi dùng không?",
 "The pool is open until nine at night.|Hồ bơi mở cửa đến chín giờ tối.",
 "Is there anything else you'd like to know?|Anh/chị còn muốn biết thêm gì không ạ?"]},
-{t:"Chỉ đường và đi lại",s:[
+{t:"Chỉ đường và đi lại",g:[1,4,5,7,10],s:[
 "How far is the beach from here?|Từ đây ra biển bao xa?",
 "You can walk there in ten minutes.|Anh/chị đi bộ mười phút là tới.",
 "Turn left when you leave the hotel and go straight.|Ra khỏi khách sạn, anh/chị rẽ trái rồi đi thẳng.",
@@ -252,7 +252,7 @@ H:[
 "Can I rent a motorbike here?|Ở đây có cho thuê xe máy không?",
 "You'll need an international driving permit.|Anh/chị cần có giấy phép lái xe quốc tế.",
 "Here's our card. Show it to the driver on your way back.|Đây là danh thiếp khách sạn. Lúc về anh/chị đưa cho tài xế xem nhé."]},
-{t:"Dịch vụ buồng phòng",s:[
+{t:"Dịch vụ buồng phòng",g:[3,5,8,10],s:[
 "Housekeeping. May I come in?|Buồng phòng đây ạ. Tôi vào được không?",
 "Would you like me to clean your room now?|Anh/chị có muốn tôi dọn phòng bây giờ không?",
 "Could you come back later, please?|Lát nữa bạn quay lại được không?",
@@ -265,7 +265,7 @@ H:[
 "The bin in the bathroom hasn't been emptied.|Thùng rác trong phòng tắm chưa được đổ.",
 "I didn't want to move your things, so I cleaned around them.|Tôi không muốn đụng vào đồ của anh/chị nên chỉ dọn xung quanh.",
 "Hang this sign on the door if you don't want to be disturbed.|Anh/chị treo biển này lên cửa nếu không muốn bị làm phiền."]},
-{t:"Bữa sáng và phục vụ tại phòng",s:[
+{t:"Bữa sáng và phục vụ tại phòng",g:[2,5,6,10,12],s:[
 "Good morning. May I have your room number?|Chào buổi sáng. Cho tôi xin số phòng ạ.",
 "Is breakfast included in my rate?|Giá phòng của tôi có gồm bữa sáng không?",
 "Please help yourself to the buffet.|Mời anh/chị tự chọn món ở quầy buffet.",
@@ -278,7 +278,7 @@ H:[
 "We have an early flight. Can we get breakfast to go?|Chúng tôi bay sớm. Chuẩn bị bữa sáng mang đi được không?",
 "We'll have two breakfast boxes ready at reception by five.|Chúng tôi sẽ để sẵn hai hộp đồ ăn sáng ở lễ tân trước năm giờ.",
 "Do you serve food after midnight?|Sau nửa đêm còn phục vụ đồ ăn không?"]},
-{t:"Trả phòng",s:[
+{t:"Trả phòng",g:[1,5,8,9,11],s:[
 "I'd like to check out, please.|Tôi muốn trả phòng.",
 "How was your stay with us?|Kỳ nghỉ của anh/chị ở đây thế nào ạ?",
 "Did you have anything from the minibar?|Anh/chị có dùng gì trong minibar không?",
@@ -291,7 +291,7 @@ H:[
 "Yes, but there's a half-day charge.|Được ạ, nhưng có tính phí nửa ngày.",
 "Could you look after our bags until this evening?|Giữ hành lý giúp chúng tôi đến tối nay được không?",
 "Have a safe trip home. We hope you'll come back.|Chúc anh/chị về nhà bình an. Mong được đón anh/chị lần nữa."]},
-{t:"Đặt phòng qua điện thoại",s:[
+{t:"Đặt phòng qua điện thoại",g:[2,4,10],s:[
 "What dates are you looking at?|Anh/chị định ở vào ngày nào ạ?",
 "Do you have any rooms available this weekend?|Cuối tuần này còn phòng không?",
 "We have a deluxe room with a sea view for that night.|Đêm đó chúng tôi còn phòng deluxe nhìn ra biển.",
@@ -304,7 +304,7 @@ H:[
 "We'd like to stay one more night.|Chúng tôi muốn ở thêm một đêm.",
 "I'm sorry, we're sold out. Shall I put you on the waiting list?|Xin lỗi, chúng tôi đã hết phòng. Tôi ghi tên anh/chị vào danh sách chờ nhé?",
 "I've just emailed your confirmation.|Tôi vừa gửi email xác nhận cho anh/chị."]},
-{t:"Gợi ý tham quan và đặt tour",s:[
+{t:"Gợi ý tham quan và đặt tour",g:[2,6,8],s:[
 "Is this your first time in Da Nang?|Đây là lần đầu anh/chị đến Đà Nẵng phải không?",
 "What's worth seeing around here?|Quanh đây có gì đáng xem?",
 "It depends. Do you prefer nature or history?|Còn tùy ạ. Anh/chị thích thiên nhiên hay lịch sử?",
@@ -317,7 +317,7 @@ H:[
 "You need to cover your shoulders to enter the temple.|Vào chùa anh/chị cần mặc áo che vai.",
 "The tour may be cancelled if the sea is rough.|Tour có thể bị hủy nếu biển động.",
 "I can book it for you now if you'd like.|Nếu anh/chị muốn, tôi đặt luôn cho mình."]},
-{t:"Spa, hồ bơi và phòng gym",s:[
+{t:"Spa, hồ bơi và phòng gym",g:[1,4,10],s:[
 "I'd like to book a massage for this afternoon.|Tôi muốn đặt lịch massage chiều nay.",
 "Would you like sixty minutes or ninety?|Anh/chị chọn sáu mươi hay chín mươi phút ạ?",
 "Is the pressure okay?|Lực như vậy vừa chưa ạ?",
@@ -330,7 +330,7 @@ H:[
 "Do I need to book the gym?|Dùng phòng gym có phải đặt trước không?",
 "Try to relax and let me know if anything hurts.|Anh/chị cứ thả lỏng, đau ở đâu báo tôi nhé.",
 "How are you feeling after your treatment?|Sau liệu trình anh/chị thấy thế nào?"]},
-{t:"Sự cố trong phòng",s:[
+{t:"Sự cố trong phòng",g:[1,2,3,5,7,9,12],s:[
 "The air conditioner isn't working.|Máy lạnh không chạy.",
 "There's no hot water in the shower.|Vòi sen không có nước nóng.",
 "I've locked myself out of my room.|Tôi lỡ quên thẻ trong phòng, không vào được.",
@@ -343,7 +343,7 @@ H:[
 "Keep it away from your phone and it should be fine.|Anh/chị để thẻ xa điện thoại là ổn thôi ạ.",
 "Is the problem sorted out now?|Sự cố đã được xử lý xong chưa ạ?",
 "Yes, it's working perfectly now. Thanks for being so quick.|Rồi, giờ chạy tốt lắm. Cảm ơn vì đã xử lý nhanh."]},
-{t:"Phàn nàn và đền bù",s:[
+{t:"Phàn nàn và đền bù",g:[1,2,5,9],s:[
 "This isn't the room I booked.|Đây không phải phòng tôi đã đặt.",
 "The photos on your website look nothing like this.|Ảnh trên trang web khác hẳn thực tế.",
 "Let me look into this for you.|Để tôi kiểm tra việc này cho anh/chị.",
@@ -356,7 +356,7 @@ H:[
 "I'll handle this personally and call you back within the hour.|Tôi sẽ trực tiếp xử lý và gọi lại cho anh/chị trong vòng một tiếng.",
 "I just wanted to check that everything is better today.|Tôi gọi để hỏi xem hôm nay mọi thứ đã tốt hơn chưa ạ.",
 "We appreciate your patience while we sorted this out.|Cảm ơn anh/chị đã kiên nhẫn chờ chúng tôi xử lý."]},
-{t:"Khẩn cấp và an toàn",s:[
+{t:"Khẩn cấp và an toàn",g:[2,5],s:[
 "Please stay calm and use the stairs, not the lift.|Xin giữ bình tĩnh và đi thang bộ, không dùng thang máy.",
 "I think someone has stolen my wallet.|Hình như có người lấy cắp ví của tôi.",
 "When did you last see it?|Lần cuối anh/chị thấy nó là khi nào?",
@@ -369,7 +369,7 @@ H:[
 "A storm is coming tonight, so please stay indoors.|Tối nay có bão, xin anh/chị ở trong nhà.",
 "Would you like us to contact your embassy?|Anh/chị có muốn chúng tôi liên hệ đại sứ quán không?",
 "We'll need to write an incident report together.|Chúng ta cần cùng lập biên bản sự việc."]},
-{t:"Khách đoàn và hội nghị",s:[
+{t:"Khách đoàn và hội nghị",g:[7],s:[
 "We have a group of forty arriving at noon.|Chúng tôi có đoàn bốn mươi khách đến lúc mười hai giờ trưa.",
 "Could you send us the rooming list by Friday?|Anh/chị gửi danh sách phân phòng trước thứ Sáu được không?",
 "How would you like the meeting room set up?|Anh/chị muốn bố trí phòng họp thế nào?",
@@ -423,7 +423,7 @@ H:[
 "Had we known it was your birthday, we would have arranged a cake.|Nếu biết hôm đó là sinh nhật anh/chị, chúng tôi đã chuẩn bị bánh."]}
 ],
 $:[
-{t:"Ở quầy ngân hàng",s:[
+{t:"Ở quầy ngân hàng",g:[3,5,7,8],s:[
 "Please take a number and have a seat.|Anh/chị lấy số thứ tự rồi ngồi chờ giúp tôi.",
 "How can I help you today?|Hôm nay tôi có thể giúp gì cho anh/chị?",
 "I'd like to withdraw ten million dong.|Tôi muốn rút mười triệu đồng.",
@@ -433,7 +433,7 @@ $:[
 "Could I have some smaller notes?|Cho tôi đổi một ít tiền mệnh giá nhỏ.",
 "What time does the bank close?|Ngân hàng đóng cửa lúc mấy giờ?",
 "Here's your receipt. Is there anything else?|Đây là biên lai của anh/chị. Anh/chị cần gì nữa không ạ?"]},
-{t:"Mở tài khoản và làm thẻ",s:[
+{t:"Mở tài khoản và làm thẻ",g:[1,2,3,5,9],s:[
 "I'd like to open a bank account.|Tôi muốn mở tài khoản ngân hàng.",
 "What documents do I need to bring?|Tôi cần mang giấy tờ gì?",
 "Is there a monthly fee?|Có phí hằng tháng không?",
@@ -443,7 +443,7 @@ $:[
 "Never share your PIN with anyone.|Đừng bao giờ cho ai biết mã PIN.",
 "Let me show you how the app works.|Để tôi hướng dẫn anh/chị dùng ứng dụng.",
 "What's the credit limit on this card?|Hạn mức tín dụng của thẻ này là bao nhiêu?"]},
-{t:"Chuyển tiền và đổi ngoại tệ",s:[
+{t:"Chuyển tiền và đổi ngoại tệ",g:[1,2,3,6,8],s:[
 "I need to send money to my sister in Australia.|Tôi cần gửi tiền cho chị gái ở Úc.",
 "What's the exchange rate for dollars today?|Tỷ giá đô la hôm nay bao nhiêu?",
 "How much is the transfer fee?|Phí chuyển tiền bao nhiêu?",
@@ -453,7 +453,7 @@ $:[
 "Could you send me the transfer receipt?|Anh/chị gửi tôi biên lai chuyển khoản được không?",
 "I sent it to the wrong account. What should I do?|Tôi chuyển nhầm tài khoản rồi. Tôi phải làm sao?",
 "We'll contact the other bank, but we can't promise a refund.|Chúng tôi sẽ liên hệ ngân hàng kia, nhưng không hứa chắc sẽ lấy lại được tiền."]},
-{t:"Sự cố thẻ và lừa đảo",s:[
+{t:"Sự cố thẻ và lừa đảo",g:[1,2,3,6,9],s:[
 "I've lost my card. Can you block it?|Tôi làm mất thẻ. Khóa thẻ giúp tôi được không?",
 "The ATM has swallowed my card.|Máy ATM nuốt thẻ của tôi rồi.",
 "There's a payment here that I didn't make.|Có một giao dịch ở đây không phải do tôi thực hiện.",
@@ -483,7 +483,7 @@ $:[
 "We need a signed delivery note before we can pay.|Chúng tôi cần phiếu giao hàng có chữ ký thì mới thanh toán được.",
 "Your payment is scheduled for this Friday.|Khoản thanh toán của bên anh/chị được xếp lịch vào thứ Sáu này.",
 "Please put the invoice number in the transfer note.|Anh/chị ghi số hóa đơn vào nội dung chuyển khoản giúp tôi."]},
-{t:"Nhắc công nợ",s:[
+{t:"Nhắc công nợ",g:[5],s:[
 "I'm calling about invoice number 245.|Tôi gọi về hóa đơn số 245.",
 "It was due two weeks ago.|Hóa đơn đã đến hạn từ hai tuần trước.",
 "Maybe it got missed on your side.|Có thể bên anh/chị bị sót hóa đơn này.",
@@ -493,7 +493,7 @@ $:[
 "I understand, but we need a firm date.|Tôi hiểu, nhưng chúng tôi cần một ngày cụ thể.",
 "We'd rather not put your orders on hold.|Chúng tôi không muốn phải tạm dừng đơn hàng của bên anh/chị.",
 "Thanks for clearing that so quickly.|Cảm ơn bên anh/chị đã thanh toán nhanh như vậy."]},
-{t:"Vay vốn",s:[
+{t:"Vay vốn",g:[1,3,4,7],s:[
 "I'm interested in a business loan.|Tôi quan tâm đến khoản vay kinh doanh.",
 "How much are you looking to borrow?|Anh/chị cần vay bao nhiêu?",
 "What's the interest rate on a five-year loan?|Lãi suất khoản vay năm năm là bao nhiêu?",
@@ -513,7 +513,7 @@ $:[
 "You'll be paid back with your next salary.|Bạn sẽ được hoàn tiền cùng kỳ lương tới.",
 "This can't go through as a business expense.|Khoản này không được tính là chi phí công ty.",
 "Let's see if there's a cheaper way to do it.|Mình xem có cách nào ít tốn hơn không."]},
-{t:"Bảo hiểm",s:[
+{t:"Bảo hiểm",g:[1,2,4],s:[
 "What exactly does this policy cover?|Cụ thể gói bảo hiểm này chi trả những gì?",
 "How much is the annual premium?|Phí bảo hiểm mỗi năm bao nhiêu?",
 "Floods aren't covered under the basic plan.|Gói cơ bản không bảo hiểm lũ lụt.",
@@ -573,7 +573,7 @@ $:[
 "Past performance is no guarantee of future results.|Kết quả trong quá khứ không đảm bảo cho tương lai.",
 "Only invest money you can afford to lose.|Chỉ đầu tư số tiền mà bạn chấp nhận mất được.",
 "Looking back, I should have been more patient.|Nhìn lại, đáng lẽ tôi nên kiên nhẫn hơn."]},
-{t:"Gọi vốn và đàm phán",s:[
+{t:"Gọi vốn và đàm phán",g:[2,3,5],s:[
 "We're raising money to open three more locations.|Chúng tôi đang gọi vốn để mở thêm ba địa điểm.",
 "How did you arrive at that valuation?|Anh/chị tính ra mức định giá đó thế nào?",
 "What share of the company are you offering?|Anh/chị chào bán bao nhiêu phần trăm công ty?",
