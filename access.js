@@ -1,5 +1,5 @@
 /* Đăng nhập (mật khẩu hoặc link email), đặt mật khẩu, quản lý người dùng và vai trò.
-   Chép từ PMO và Roster (gốc ở pmo-2027-minisite), chỉ khác câu giải thích khi đặt mật khẩu. */
+   Chép từ PMO và Roster (gốc ở pmo-2027-minisite), chỉ khác: tài khoản do quản trị tạo sẵn trên Supabase (link email không tự tạo tài khoản mới), vào bằng mật khẩu thì không hỏi đặt mật khẩu. */
 (function () {
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const badLink = /error_code=otp_expired|error=access_denied/.test(location.hash);
@@ -8,8 +8,9 @@
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Mất kết nối mạng, chưa lưu được.";
     if (/email rate limit/i.test(m)) return "Đã hết lượt gửi email trong giờ này. Hãy đăng nhập bằng mật khẩu hoặc thử lại sau 1 giờ.";
     if (/rate limit|only request this after/i.test(m)) return "Thao tác quá nhanh. Vui lòng thử lại sau 1 phút.";
-    if (/invalid login credentials/i.test(m)) return "Email hoặc mật khẩu chưa đúng. Nếu chưa đặt mật khẩu, hãy dùng link qua email.";
-    if (/email not confirmed/i.test(m)) return "Email chưa được xác nhận. Hãy dùng link qua email cho lần đầu.";
+    if (/invalid login credentials/i.test(m)) return "Email hoặc mật khẩu chưa đúng. Nếu quên mật khẩu, hãy dùng link qua email.";
+    if (/signups? not allowed/i.test(m)) return "Email này chưa có tài khoản. Liên hệ quản trị để được cấp.";
+    if (/email not confirmed/i.test(m)) return "Tài khoản chưa được xác nhận. Nhờ quản trị tạo lại và chọn Auto Confirm User.";
     if (/different from the old/i.test(m)) return "Mật khẩu mới phải khác mật khẩu cũ.";
     if (/password/i.test(m) && /weak|at least|contain|pwned/i.test(m)) return "Mật khẩu quá yếu. Hãy dùng ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu.";
     if (/reauthenticat/i.test(m)) return "Phiên đăng nhập đã cũ. Hãy đăng nhập lại rồi đặt mật khẩu.";
@@ -55,7 +56,7 @@ dialog.ax-d form{display:grid;gap:14px;padding:20px}dialog.ax-d h2{margin:0;font
     el.innerHTML = `<form class="ax-in"><h1>${esc(title)}</h1>${msg ? `<p class="ax-m">${esc(msg)}</p>` : ""}<label class="ax-f">Email<input type="email" name="email" required autocomplete="username"></label><label class="ax-f">Mật khẩu<input type="password" name="pw" required autocomplete="current-password"></label><p class="ax-e" role="alert" hidden></p><button class="ax-b p">Đăng nhập</button><button type="button" class="ax-b" data-link>Gửi link qua email</button></form>`;
     const f = el.querySelector("form"), em = () => f.email.value.trim().toLowerCase(), er = f.querySelector(".ax-e"), err = m => { er.textContent = m; er.hidden = false; }, back = location.origin + location.pathname;
     f.onsubmit = e => { e.preventDefault(); er.hidden = true; busy(f.querySelector(".p"), async () => { ok(await sb.auth.signInWithPassword({ email: em(), password: f.pw.value })); if (/error/.test(location.hash)) history.replaceState(null, "", location.pathname); location.reload(); }, err); };
-    f.querySelector("[data-link]").onclick = e => { if (!f.email.reportValidity()) return; er.hidden = true; const m = em(); busy(e.currentTarget, async () => { ok(await sb.auth.signInWithOtp({ email: m, options: { emailRedirectTo: back } })); f.innerHTML = `<h1>Kiểm tra email</h1><p>Link đăng nhập đã được gửi tới <b>${esc(m)}</b>. Hãy mở email mới nhất.</p><button type="button" class="ax-b">Quay lại</button>`; f.querySelector("button").onclick = () => login(el, sb, title, ""); }, err); };
+    f.querySelector("[data-link]").onclick = e => { if (!f.email.reportValidity()) return; er.hidden = true; const m = em(); busy(e.currentTarget, async () => { ok(await sb.auth.signInWithOtp({ email: m, options: { emailRedirectTo: back, shouldCreateUser: false } })); f.innerHTML = `<h1>Kiểm tra email</h1><p>Link đăng nhập đã được gửi tới <b>${esc(m)}</b>. Hãy mở email mới nhất.</p><button type="button" class="ax-b">Quay lại</button>`; f.querySelector("button").onclick = () => login(el, sb, title, ""); }, err); };
   }
   function gate(html) { css(); let g = document.querySelector(".ax-gate"); if (!g) { g = document.createElement("div"); g.className = "ax-gate"; document.body.append(g); } g.innerHTML = html || ""; return g; }
   async function password(sb, email, first, toast) {
@@ -65,7 +66,8 @@ dialog.ax-d form{display:grid;gap:14px;padding:20px}dialog.ax-d h2{margin:0;font
       try { ok(await sb.auth.updateUser({ password: r.a, data: { has_pw: true } })); toast("Đã lưu mật khẩu"); return; } catch (x) { e = x.message; }
     }
   }
-  const askFirst = (sb, session, toast) => { if (!session.user.user_metadata?.has_pw) password(sb, session.user.email, true, toast); };
+  const byPw = s => { try { return JSON.parse(atob(s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).amr.some(a => a.method === "password"); } catch (e) { return false; } };
+  const askFirst = (sb, session, toast) => { if (!byPw(session) && !session.user.user_metadata?.has_pw) password(sb, session.user.email, true, toast); };
 
   /* Tab "Người dùng" và "Vai trò".
      o = { sb, app, table, me (email), role (id), perms {mã: tên}, outlets? [tên], fields? [{k, label, list?, options?}], toast, changed } */

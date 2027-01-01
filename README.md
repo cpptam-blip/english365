@@ -4,6 +4,7 @@ Lộ trình tự học tiếng Anh 365 ngày, chạy bằng một trang web tĩn
 
 ## Đăng nhập và đồng bộ qua Supabase
 Bản trên GitHub Pages bắt buộc đăng nhập bằng mật khẩu hoặc link email. Chỉ email có trong danh sách và đang dùng mới vào được.
+- Tài khoản và mật khẩu do quản trị tạo trên Supabase (Authentication, Users, Add user, chọn Auto Confirm User), rồi thêm email vào app.
 - Quản trị thêm, khoá, xoá người dùng và đặt quyền cho vai trò ngay trong app: bấm tên trạng thái ở góc trên bên phải, chọn Người dùng và vai trò.
 - Danh sách nằm ở `app_members`, vai trò ở `app_roles` (app `e365`). Migration để ở repo pmo-2027-minisite.
 - Mỗi người một bản tiến độ riêng trong `app_state` (app `e365`, scope = id tài khoản); người khác, kể cả quản trị, không đọc được.
