@@ -137,8 +137,10 @@ body.inles #top{display:none}body.inles{background:var(--card)}body.inles main{p
 .vtop{margin:18px 0}.vtop .row{margin-top:2px}.pick{margin:18px 0 0}.pick #q{flex:1 1 220px}
 .vgroup{background:var(--card);border-radius:14px;padding:22px 24px;margin-bottom:18px}.vgroup h3{margin-bottom:8px}
 @media(max-width:900px){.home{grid-template-columns:minmax(0,1fr)}.hero .art{flex:none;min-height:0;aspect-ratio:2/1}.over{grid-template-columns:minmax(0,1fr)}.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.wrap{padding-inline:14px}#top .wrap{min-height:54px;gap:12px}main{padding-block:18px 104px}
-nav{position:fixed;inset:auto 0 0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}nav a{flex:1;justify-content:center;padding:0 4px;min-height:48px;font-size:16px}
+@media(max-width:640px){.wrap{padding-inline:14px}#top .wrap{min-height:54px;gap:12px}main{padding-block:18px 32px}
+/* iOS 26: thanh fixed ở đáy hay nhảy lên giữa màn hình, nên chỉ main cuộn, nav nằm trong khung */
+html,body{height:100%}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}main{flex:1;min-height:0;overflow:hidden auto;-webkit-overflow-scrolling:touch}#top{position:relative;flex:none}#les{min-height:100%}body.inles #v-les{height:100%}
+nav{flex:none;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}nav a{flex:1;justify-content:center;padding:0 4px;min-height:48px;font-size:16px}
 .blk,.vgroup{padding:18px 16px}.vgroup>.art{margin:-18px -16px 16px;height:130px}.ty{margin-inline:-14px;padding-inline:14px}
 .hero,.road,.more{border-radius:20px}.hero .tx{padding:18px 18px 20px}.hero .row{margin-top:16px}.home{gap:14px}.more{padding:2px 18px}.ls{padding-inline:16px}.lt{padding-inline:10px 16px}.lb{padding-inline:16px}nav a{flex-direction:column;gap:2px;line-height:1.2;font-size:13px!important;min-height:54px!important;letter-spacing:0!important}nav a.on{background:none}body.inles nav{display:none}.over,.set,.qgrid{padding:20px 16px}#months{padding:4px 16px}.srs,.card{padding:20px 14px;min-height:170px}
 .dots{grid-template-columns:repeat(18,minmax(0,1fr))}.dots a{height:15px}.qgrid{gap:22px 18px}#months summary{font-size:17px}.dr summary{flex-direction:column;gap:2px}.dr .vn{padding-left:0}.srsb button{flex:1}.pick select{flex:1 1 calc(50% - 5px)}.pick #q{flex-basis:100%}.vtop .row{gap:6px;flex-wrap:nowrap}.vtop button{flex:1;padding:0 6px;font-size:15px}}
@@ -321,6 +323,8 @@ function stats(){
 
 // ---------- render: day
 let shown=0;
+const toTop=()=>{scrollTo(0,0);document.querySelector('main').scrollTop=0};
+{const nav=document.querySelector('nav'),mq=matchMedia('(max-width:640px)'),put=()=>mq.matches?document.querySelector('main').after(nav):document.querySelector('#top h1').after(nav);put();mq.addEventListener('change',put)}
 const NODE=[['F','F&B'],['book','Ngữ pháp'],['H','Khách sạn'],['$','Tài chính'],['mic','Nói 2 phút'],['chat','Đóng vai'],['re','Ôn tuần']];
 const NODEM=[['lay','Mẫu câu'],['book','Từ vựng'],['re','Dịch nhanh'],['mic','Thi nói'],['vid','Quay video'],['chat','Nghe và nhại'],['flag','Tổng kết quý']];
 const topicOf=di=>di.w.ms?W[lastTopicWeek(di.wi)]:di.w;
@@ -386,7 +390,7 @@ function drawLes(quiet){
  if(LS.n)setAt(LS.n,c.o);
  if(c.k==='build'){const ws=c.x.e.split(' ');let o=ws.map((_,i)=>i),t=0;do{for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}}while(o.map(i=>ws[i]).join(' ')===c.x.e&&++t<9);c.ws=ws;c.or=o}
  $('les').innerHTML=`<div class="lt"><button data-les="x" aria-label="Thoát bài học">${ic('x')}</button><div class="bar" role="progressbar" aria-label="Tiến độ bài" aria-valuemin="0" aria-valuemax="${LS.st.length}" aria-valuenow="${LS.i}"><i style="width:${LS.i/LS.st.length*100}%"></i></div><span>${LS.i+1}/${LS.st.length}</span></div><div class="ls in" id="lsB"></div><div class="lb" id="lsF"></div>`;
- lesBody();$('lsB').classList.add('in');scrollTo(0,0);
+ lesBody();$('lsB').classList.add('in');toTop();
  if(c.k==='turn'&&c.x.g&&!quiet)say(c.x.e);
 }
 function lesBody(){
@@ -422,7 +426,7 @@ function lesNext(){
  const r=S.days[n]||{t:[]};r.done=true;r.at=Date.now();r.t=dayInfo(n).d.k.map(()=>true);S.days[n]=r;setAt(n,0);saveLocal();pushDay(n);stats();LS.fin=true;
  const all=Object.keys(S.days).filter(k=>isDone(+k)).length,st=streak(),col=['#ffd84a','#e5304b','#3cc0ae','#fff'];
  $('les').innerHTML=`<div class="ls fin"><div class="art">${window.ART(n===365||dayInfo(n).ms?'peak':'cheers')}${[...Array(34)].map((_,i)=>`<i class="cf" style="left:${(i*37)%100}%;background:${col[i%4]};animation-delay:${(i*83)%900}ms"></i>`).join('')}</div><h2>${n===365?'Bạn đã đi hết 365 ngày!':'Xong ngày '+n+'!'}</h2><p>${LS.say?`Bạn vừa luyện ${LS.say} câu giao tiếp mới. Các câu này sẽ quay lại trong thẻ ôn.`:'Bài hôm nay đã được ghi lại. Mai mình học tiếp nhé.'}</p><div class="fst">${st?`<div><b>${st}</b><span>ngày liên tiếp</span></div>`:''}<div><b>${all}</b><span>ngày đã xong</span></div><div><b>${known()}</b><span>câu, từ đã thuộc</span></div></div></div><div class="lb"><div>${n<365?'<button class="al" data-les="nd">Học ngày '+(n+1)+'</button>':''}<button class="primary" data-les="x">Về trang Hôm nay</button></div></div>`;
- scrollTo(0,0);$('les').querySelector('.primary').focus({preventScroll:true});
+ toTop();$('les').querySelector('.primary').focus({preventScroll:true});
 }
 function lesAct(a,el){
  if(a==='go'){LS=null;location.hash='hoc-'+shown;return}
@@ -587,7 +591,7 @@ function route(){
 let uTab='users';
 function renderUsers(){document.querySelectorAll('[data-ut]').forEach(b=>{const on=b.dataset.ut===uTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('axs').dataset.t=uTab;window.SBSYNC.settings($('axs'),uTab)}
 function refresh(){stats();const h=location.hash.slice(1)||'today';if(h==='today'||/^day-/.test(h))renderDay(shown||curDay());else if(h==='plan')renderPlan()}
-window.scrollTo&&addEventListener('hashchange',()=>{if(/^#(hoc-|on-the|today|plan|vocab|day-)/.test(location.hash))scrollTo(0,0)});
+addEventListener('hashchange',()=>{if(/^#(hoc-|on-the|today|plan|vocab|day-)/.test(location.hash))toTop()});
 
 // ---------- events
 document.addEventListener('click',e=>{
