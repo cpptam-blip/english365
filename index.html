@@ -93,6 +93,9 @@ summary small,summary .mp{font-weight:400;color:var(--mute);font-size:15px;lette
 /* Trang Hôm nay: tranh bối cảnh, một nút vào học, con đường 7 chặng */
 svg{display:block}.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .art{overflow:hidden;position:relative}.art>svg{width:100%;height:100%}
+#rl{flex:none;width:44px;height:44px;margin:0 -10px 0 -4px;padding:0;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}#rl:hover{background:var(--soft)}#rl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#rl[aria-busy=true] svg{animation:rl .8s linear infinite}@keyframes rl{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){#rl[aria-busy=true] svg{animation:none;opacity:.4}}
+@media (max-width:359px){#top h1{font-size:18px}#top .wrap{gap:8px}#sbx .chip{font-size:13px!important;white-space:nowrap;padding-inline:4px!important}}
+#rlm{position:fixed;left:16px;right:16px;top:64px;z-index:60;width:fit-content;margin:auto;padding:12px 16px;border-radius:12px;background:#16324f;color:#fff;font-size:16px}#rlm:empty{display:none}
 #flame[hidden]{display:none!important}#flame[hidden]+#sbhost{margin-left:auto!important}#flame{margin-left:auto;display:flex;align-items:center;gap:5px;font-weight:600;font-size:16px;color:light-dark(#b5440b,#ffb066);white-space:nowrap}#flame svg{width:22px;height:22px;fill:currentColor}#flame+#sbhost{margin-left:0}
 .home{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
 .hero{display:flex;flex-direction:column;background:var(--card);border-radius:24px;overflow:hidden}.hero .art{flex:1 1 300px;min-height:300px}.hero .art>svg{position:absolute;inset:0}
@@ -150,6 +153,7 @@ nav{flex:none;z-index:30;background:var(--card);border-top:1px solid var(--line)
 </style>
 </head>
 <body>
+<div id="rlm" role="status"></div>
 <header id="top"><div class="wrap">
  <h1>English <span>365</span></h1>
  <nav aria-label="Các mục">
@@ -159,6 +163,7 @@ nav{flex:none;z-index:30;background:var(--card);border-top:1px solid var(--line)
  </nav>
  <div id="flame" hidden></div>
  <div id="sbhost"></div>
+ <button type="button" id="rl" aria-label="Tải lại trang" title="Tải lại trang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4v5h-5"/></svg></button>
 </div></header>
 
 <main>
@@ -590,6 +595,13 @@ function route(){
 }
 let uTab='users';
 function renderUsers(){document.querySelectorAll('[data-ut]').forEach(b=>{const on=b.dataset.ut===uTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('axs').dataset.t=uTab;window.SBSYNC.settings($('axs'),uTab)}
+/* Nút tải lại: lấy bản mới của mọi file (bỏ qua bộ nhớ đệm) rồi mở lại đúng trang đang xem; mất mạng thì giữ nguyên trang */
+if(window.claude)$('rl').remove();
+else $('rl').addEventListener('click',async()=>{const b=$('rl'),m=$('rlm');if(b.getAttribute('aria-busy')==='true')return;b.setAttribute('aria-busy','true');m.textContent='';
+ const u=[location.pathname,...[...document.querySelectorAll('script[src]')].map(x=>x.getAttribute('src'))],ab=new AbortController(),tm=setTimeout(()=>ab.abort(),15000);
+ try{await Promise.all(u.map(async x=>{const q=await fetch(x,{cache:'reload',signal:ab.signal});if(!q.ok)throw 0;await q.arrayBuffer()}));location.reload()}
+ catch{b.removeAttribute('aria-busy');m.textContent='Chưa tải lại được. Kiểm tra mạng rồi thử lại.';setTimeout(()=>m.textContent='',4000)}
+ clearTimeout(tm)});
 function refresh(){stats();const h=location.hash.slice(1)||'today';if(h==='today'||/^day-/.test(h))renderDay(shown||curDay());else if(h==='plan')renderPlan()}
 addEventListener('hashchange',()=>{if(/^#(hoc-|on-the|today|plan|vocab|day-)/.test(location.hash))toTop()});
 
