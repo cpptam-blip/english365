@@ -87,6 +87,9 @@ b{font-weight:600}
 summary small,summary .mp{font-weight:400;color:var(--mute);font-size:15px;letter-spacing:0}summary .mp{white-space:nowrap;font-variant-numeric:tabular-nums}
 .wk{padding:14px 0 16px}.wk>div:first-child b{font-weight:500}.wk p{font-size:15px;color:var(--mute);margin:2px 0 0}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips a{width:44px;height:40px;border-radius:8px;background:var(--soft);display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}.chips a:hover{box-shadow:inset 0 0 0 2px var(--edge)}.chips a.ok{background:var(--teal);color:var(--card)}.chips a.now{background:var(--btn);color:#fff}
+/* Quản trị người dùng */
+:root{--ax:var(--btn);--bad:var(--red)}.utab{margin:18px 0 14px}.utab .on{background:var(--redbg);color:var(--red);border-color:transparent;font-weight:600}
+#axs table{border-collapse:collapse;width:100%;font-size:15px}#axs th,#axs td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}#axs th{font-weight:500;color:var(--mute)}#axs th.c,#axs td.c{text-align:center}#axs textarea{font-family:inherit;border:1px solid var(--edge);border-radius:8px;background:var(--card)}
 /* Thẻ từ */
 .vtop{margin:18px 0}.vtop .row{margin-top:2px}.pick{margin:18px 0 0}.pick #q{flex:1 1 220px}
 .vgroup{background:var(--card);border-radius:14px;padding:22px 24px;margin-bottom:18px}.vgroup h3{margin-bottom:8px}
@@ -96,6 +99,7 @@ nav{position:fixed;inset:auto 0 0;z-index:30;background:var(--card);border-top:1
 .dayhead{margin-bottom:16px;gap:12px}.dayhead>div:first-child{flex-basis:100%}.navday{width:100%}.navday button{flex:1;padding:0 6px;font-size:15px}
 .cols,.rest{gap:12px}.blk,.vgroup{padding:18px 16px}.over,.set,.qgrid{padding:20px 16px}#months{padding:4px 16px}.srs,.card{padding:20px 14px;min-height:170px}
 .dots{grid-template-columns:repeat(18,minmax(0,1fr))}.dots a{height:15px}.qgrid{gap:22px 18px}#months summary{font-size:17px}.dr summary{flex-direction:column;gap:2px}.dr .vn{padding-left:0}.srsb button{flex:1}.pick select{flex:1 1 calc(50% - 5px)}.pick #q{flex-basis:100%}.vtop .row{gap:6px;flex-wrap:nowrap}.vtop button{flex:1;padding:0 6px;font-size:15px}}
+@media(max-width:640px){#axs[data-t=users] thead{display:none}#axs[data-t=users] tr{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}#axs[data-t=users] td{padding:0;border:0}#axs[data-t=users] td:first-child{flex:1 0 100%;font-weight:500;overflow-wrap:anywhere}#axs[data-t=users] td:last-child{flex:1 0 100%;margin-top:6px}#axs[data-t=users] td .ax-b{min-height:44px;padding:0 18px}}
 @media(max-width:380px){.qgrid{grid-template-columns:minmax(0,1fr)}nav a{font-size:14.5px;letter-spacing:-.03em}.navday button{font-size:14px;white-space:nowrap}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
 </style>
@@ -126,7 +130,7 @@ nav{position:fixed;inset:auto 0 0;z-index:30;background:var(--card);border-top:1
     <div><b id="sKnown">0</b><span>cụm và mẫu câu đã thuộc</span></div>
    </div>
    <div class="bar"><i id="sBar" style="width:0"></i></div>
-   <p class="small" style="margin-top:12px" id="sSync">Tiến độ tự lưu trên máy này, không cần đăng nhập. Muốn chuyển sang máy khác, dùng mục Sao lưu bên dưới.</p>
+   <p class="small" style="margin-top:12px" id="sSync">Tiến độ tự lưu trên máy này.</p>
   </div>
   <div>
    <div class="year" id="year"></div>
@@ -136,7 +140,7 @@ nav{position:fixed;inset:auto 0 0;z-index:30;background:var(--card);border-top:1
  <div class="blk set">
   <div class="row"><label for="startDate">Ngày bắt đầu</label><input type="date" id="startDate"><button id="startToday">Bắt đầu từ hôm nay</button></div>
   <details class="bk"><summary>Sao lưu và chuyển tiến độ sang máy khác</summary>
-   <p class="small">Không cần tài khoản. Bấm Sao chép mã, gửi mã cho chính bạn (Zalo, Notes, email), rồi mở trang trên máy kia, dán mã vào ô dưới và bấm Khôi phục.</p>
+   <p class="small">Tiến độ đã tự đồng bộ theo tài khoản. Mục này dùng khi cần giữ thêm một bản. Bấm Sao chép mã, gửi mã cho chính bạn (Zalo, Notes, email), rồi mở trang trên máy kia, dán mã vào ô dưới và bấm Khôi phục.</p>
    <div class="row"><button class="primary" id="bkCopy">Sao chép mã tiến độ</button></div>
    <textarea id="bkIn" rows="3" placeholder="Dán mã tiến độ vào đây" aria-label="Mã tiến độ"></textarea>
    <div class="row"><button id="bkLoad">Khôi phục từ mã</button><span class="small" id="bkMsg" role="status"></span></div>
@@ -162,10 +166,18 @@ nav{position:fixed;inset:auto 0 0;z-index:30;background:var(--card);border-top:1
  <div id="vlist"></div>
 </div></section>
 
+<section id="v-users" hidden><div class="wrap">
+ <h2>Người dùng và vai trò</h2>
+ <p class="lead" style="margin-top:8px">Chỉ người có trong danh sách và đang dùng mới vào học được. Xoá hoặc khoá tài khoản không làm mất tiến độ đã học.</p>
+ <div class="row utab"><button data-ut="users">Người dùng</button><button data-ut="roles">Vai trò</button></div>
+ <div id="axs"></div>
+</div></section>
+
 </main>
 
 <script src="config.js"></script>
 <script src="vendor/supabase-2.45.4.js"></script>
+<script src="access.js"></script>
 <script src="sb-sync.js"></script>
 <script src="data.js"></script>
 <script src="data2.js"></script>
@@ -412,12 +424,16 @@ function route(){
  let h=location.hash.slice(1)||'today';let v=h;
  if(/^day-\d+$/.test(h)){v='today';renderDay(Math.min(365,Math.max(1,+h.slice(4))))}
  else if(h==='today')renderDay(curDay());
- if(!['today','plan','vocab'].includes(v)){v='today';renderDay(curDay())}
+ if(v==='users'&&!window.SBSYNC?.can('users'))v='';
+ if(!['today','plan','vocab','users'].includes(v)){v='today';renderDay(curDay())}
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
  document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(v==='plan')renderPlan();
  if(v==='vocab')buildDeck();
+ if(v==='users')renderUsers();
 }
+let uTab='users';
+function renderUsers(){document.querySelectorAll('[data-ut]').forEach(b=>{const on=b.dataset.ut===uTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('axs').dataset.t=uTab;window.SBSYNC.settings($('axs'),uTab)}
 function refresh(){stats();const h=location.hash.slice(1)||'today';if(h==='today'||/^day-/.test(h))renderDay(shown||curDay());else if(h==='plan')renderPlan()}
 
 // ---------- events
@@ -425,6 +441,7 @@ document.addEventListener('click',e=>{
  const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}
  const c=e.target.closest('[data-copy]');if(c){const t=c.dataset.copy,old=c.textContent;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent='Đã sao chép'},()=>{c.textContent='Hãy chọn và sao chép trong khung'}).finally(()=>setTimeout(()=>c.textContent=old,1800));return}
+ const ut=e.target.closest('[data-ut]');if(ut){uTab=ut.dataset.ut;renderUsers();return}
  const id=e.target.id;
  if(id==='doneBtn'){const r=S.days[shown]||{t:[]};r.done=!r.done;r.at=Date.now();if(r.done)r.t=dayInfo(shown).d.k.map(()=>true);S.days[shown]=r;saveLocal();pushDay(shown);refresh();$('doneBtn').focus({preventScroll:true})}
  if(id==='srsShow'||e.target.closest('#srsCard')){srsFlip=!srsFlip;renderSrs();$(srsFlip?'srsGood':'srsCard')?.focus({preventScroll:true});return}
@@ -462,7 +479,11 @@ addEventListener('claude:export',e=>{const rows=[];for(let n=1;n<=365;n++){const
 stats();route();
 
 // ---------- đồng bộ qua Supabase (bản GitHub Pages)
-window.SBSYNC?.init({app:'e365',perUser:true,label:'English 365',
+window.SBSYNC?.init({app:'e365',label:'English 365',
+ // máy dùng chung: người khác đăng nhập thì không trộn tiến độ của người trước
+ onUser:id=>{let old=null;try{old=localStorage.getItem('e365_uid');localStorage.setItem('e365_uid',id)}catch(e){}
+  if(old&&old!==id){S={start:today(),startSet:false,days:{},srs:{}};srsQ=null;saveLocal(1)}},
+ onReady:()=>{if(location.hash==='#users'&&!window.SBSYNC.can('users'))history.replaceState(null,'','#today');route()},
  getData:()=>({start:S.start,startSet:!!S.startSet,days:S.days,srs:S.srs||{},srsNew:S.srsNew||null}),
  onRemote:(d,first)=>{let newer=false;
   const days=Object.assign({},d.days||{});
