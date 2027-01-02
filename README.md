@@ -1,6 +1,6 @@
 # English 365
 
-Lộ trình tự học tiếng Anh 365 ngày, chạy bằng một trang web tĩnh (`index.html`, dữ liệu bài học trong `data.js`, `data2.js`; 528 câu giao tiếp theo 48 tình huống trong `data3.js`; 576 từ và 480 câu đời sống trong `data4.js`; 720 mẫu câu thêm trong `data5.js`; 96 bài Kids lớp 1 đến 12 trong `kids.js`; câu hỏi ngữ pháp của bài test trong `tests.js`; phiên âm IPA giọng Mỹ trong `ipa.js`, dựa trên CMU Pronouncing Dictionary, giấy phép ở `LICENSE-cmudict.txt`; tranh bối cảnh trong `art.js`).
+Lộ trình tự học tiếng Anh 365 ngày, chạy bằng một trang web tĩnh (`index.html`, dữ liệu bài học trong `data.js`, `data2.js`; 528 câu giao tiếp theo 48 tình huống trong `data3.js`; 576 từ và 480 câu đời sống trong `data4.js`; 720 mẫu câu thêm trong `data5.js`; 96 bài Kids lớp 1 đến 12 trong `kids.js`; 72 bài ngữ pháp Kids trong `kidsg.js`; câu hỏi ngữ pháp của bài test trong `tests.js`; phiên âm IPA giọng Mỹ trong `ipa.js`, dựa trên CMU Pronouncing Dictionary, giấy phép ở `LICENSE-cmudict.txt`; tranh bối cảnh trong `art.js`).
 
 ## Đăng nhập và đồng bộ qua Supabase
 Bản trên GitHub Pages bắt buộc đăng nhập bằng mật khẩu hoặc link email. Chỉ email có trong danh sách và đang dùng mới vào được.
