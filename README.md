@@ -1,6 +1,6 @@
 # English 365
 
-Lộ trình tự học tiếng Anh 365 ngày, chạy bằng một trang web tĩnh (`index.html`, dữ liệu bài học trong `data.js`, `data2.js`; 528 câu giao tiếp theo 48 tình huống trong `data3.js`; 576 từ và 480 câu đời sống trong `data4.js`; phiên âm IPA giọng Mỹ trong `ipa.js`, dựa trên CMU Pronouncing Dictionary, giấy phép ở `LICENSE-cmudict.txt`; tranh bối cảnh trong `art.js`).
+Lộ trình tự học tiếng Anh 365 ngày, chạy bằng một trang web tĩnh (`index.html`, dữ liệu bài học trong `data.js`, `data2.js`; 528 câu giao tiếp theo 48 tình huống trong `data3.js`; 576 từ và 480 câu đời sống trong `data4.js`; 720 mẫu câu thêm trong `data5.js`; 96 bài Kids lớp 1 đến 12 trong `kids.js`; câu hỏi ngữ pháp của bài test trong `tests.js`; phiên âm IPA giọng Mỹ trong `ipa.js`, dựa trên CMU Pronouncing Dictionary, giấy phép ở `LICENSE-cmudict.txt`; tranh bối cảnh trong `art.js`).
 
 ## Đăng nhập và đồng bộ qua Supabase
 Bản trên GitHub Pages bắt buộc đăng nhập bằng mật khẩu hoặc link email. Chỉ email có trong danh sách và đang dùng mới vào được.
@@ -13,3 +13,8 @@ Bản trên GitHub Pages bắt buộc đăng nhập bằng mật khẩu hoặc l
 
 ## Thêm từ hoặc câu
 Mỗi từ tiếng Anh mới phải có phiên âm trong `ipa.js` (`window.IPA`). Từ đọc khác đi theo ngữ cảnh thì thêm vào `window.IPAX`. Không đổi chữ của câu và từ đã có vì thẻ ôn nhớ theo chính chữ đó.
+
+## Bài test, Kids và ghi âm
+- Đề test được trộn mới mỗi lần từ từ, mẫu câu, câu của tuần, tháng, quý và câu ngữ pháp trong `tests.js`. Đạt từ 80 điểm.
+- Kết quả nằm trong tiến độ của mỗi người: `tests` (điểm), `hard` (sổ từ khó), `kids` (sao từng bài), `from` (ngày bắt đầu sau khi kiểm tra đầu vào).
+- Bản ghi âm chỉ ở trong bộ nhớ của trang, không gửi lên máy chủ và mất khi sang câu khác.
