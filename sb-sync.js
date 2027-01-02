@@ -5,7 +5,7 @@
   const C = window.PMO_CONFIG || window.APP_CONFIG || {};
   const cid = Math.random().toString(36).slice(2) + Date.now().toString(36);
   let sb = null, opt = null, scope = null, canWrite = false, timer = null, ready = false, email = "", lastAt = null, statusText = "", ME = null, at = 0, writing = 0;
-  const PERMS = { view: "Vào học và lưu tiến độ", users: "Người dùng và vai trò" };
+  const PERMS = { view: "Vào học và lưu tiến độ", kids: "Thấy phần Kids", users: "Người dùng và vai trò" };
   const can = p => !!ME && ME.perms.includes(p);
   const toast = m => { let t = document.getElementById("sbt"); if (!t) { t = document.createElement("div"); t.id = "sbt"; } const open = [...document.querySelectorAll("dialog[open]")].pop(); (open || document.body).append(t); t.textContent = m; t.style.display = "block"; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = "none", 3500); };
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

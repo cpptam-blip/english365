@@ -50,7 +50,7 @@ nav{display:flex;gap:2px}
 nav a .ic{width:20px;height:20px}nav a{gap:8px;text-decoration:none;color:var(--mute);font-weight:500;padding:0 14px;border-radius:10px;min-height:44px;display:flex;align-items:center;white-space:nowrap}
 nav a:hover{color:var(--ink)}nav a.on{background:var(--redbg);color:var(--red);font-weight:600}
 #sbhost{margin-left:auto}
-main{padding-block:28px 72px}section[hidden]{display:none}
+main{padding-block:28px 72px}section[hidden],nav a[hidden]{display:none!important}
 /* Bài học */
 .blk{background:var(--card);border-radius:14px;padding:22px 24px}
 .blk>h3{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.blk>p+p{margin-top:8px}.blk>p.small{margin-top:14px}.blk>h3+p.small{margin:-4px 0 10px}
@@ -854,7 +854,11 @@ function showCard(){
 }
 
 // ---------- routing
+// Kids chỉ hiện với vai trò có quyền; chưa đăng nhập xong thì màn đăng nhập đang che nên chưa chặn
+const noKids=()=>!!window.SBSYNC?.on&&!window.SBSYNC.can('kids');
 function route(){
+ document.querySelector('nav a[data-v=kids]').hidden=noKids();
+ if(noKids()&&/^#(kid|test-k)/.test(location.hash))history.replaceState(null,'','#today');
  let h=location.hash.slice(1)||'today';let v=h;
  const les=/^hoc-(\d+)$/.exec(h)||(h==='on-the'?[0,0]:null);document.body.classList.toggle('inles',!!les);
  const tt=/^(test-|kid-|ielts-|tu-kho$|nghe-chep$)/.test(h);if(tt)document.body.classList.add('inles');
